@@ -1,0 +1,11 @@
+# pnpm 10/11: aprobar los paquetes que necesitan scripts de instalación
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+  - prisma
+  - "@prisma/engines"
+allowBuilds:
+  esbuild: true
+  workerd: true
+  prisma: true
+  "@prisma/engines": true

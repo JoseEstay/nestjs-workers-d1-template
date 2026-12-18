@@ -1,0 +1,28 @@
+// Prisma 7 + Cloudflare D1
+// Las tablas de autenticación (user, session, account, verification) las administra
+// better-auth en migrations/0001_auth.sql. Aquí solo van las tablas del dominio.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  runtime  = "cloudflare"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// Ejemplo de entidad del dominio. Reemplázala por las tuyas.
+model Item {
+  id        String   @id @default(uuid())
+  title     String
+  done      Boolean  @default(false)
+  ownerId   String   @map("owner_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([ownerId])
+  @@map("item")
+}
